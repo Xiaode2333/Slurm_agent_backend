@@ -44,10 +44,10 @@ CLAUDE_BACKEND_JOB=JOB_ID /absolute/Slurm_agent_backend/scripts/connect_claude_b
 
 | 组件 | 版本 / 路径 |
 | --- | --- |
-| Codex CLI | 已验证 `0.162.1`，`$HOME/.npm-global/bin/codex`（Bouchet 默认） |
-| 官方 Codex 扩展 | `openai.chatgpt`，`26.930.61225` |
+| Codex CLI | 已验证 `0.174.0`，`$HOME/.npm-global/bin/codex`（Bouchet 默认） |
+| 官方 Codex 扩展 | `openai.chatgpt`，`26.51201.41126`（自带 CLI `0.174.0-alpha.17`） |
 | Node.js | Node 22，原环境使用 `22.23.2` |
-| VS Code CLI | `1.140.0`，`$HOME/.local/share/vscode-cli/1.140.0/code` |
+| VS Code CLI | `1.149.0`，`$HOME/.local/share/vscode-cli/1.149.0/code` |
 | WebSocket 依赖 | `ws 8.22.0`，由 lock file 固定 |
 
 CLI 版本自动检测，不再因普通更新而拒绝启动。后端会核验实际 app-server 的
@@ -187,7 +187,7 @@ Tunnel 有 `vscode` / `admin` 窗口，后端有 `server` / `admin` / `backend` 
 
 ### 扩展版本匹配
 
-连接器安装所支持的 `openai.chatgpt@26.930.61225`，版本不符时重新安装，
+连接器安装所支持的 `openai.chatgpt@26.51201.41126`，版本不符时重新安装，
 不会任意升级后端协议。Codex / Claude helper 的共享 VSIX 打包器使用各自
 manifest 声明的真实 API 下限（`^1.95.0`），同步写入两个 manifest，
 不读取打包主机的 `code --version`。因此较新客户端或无 GUI 环境打出的包，

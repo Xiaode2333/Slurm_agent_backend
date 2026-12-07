@@ -14,7 +14,7 @@
 #SBATCH --job-name=agent-tunnel
 set -euo pipefail
 project="$(cd -- "${SLURM_SUBMIT_DIR:-$(dirname -- "${BASH_SOURCE[0]}")/..}" && pwd -P)"
-VSCODE_BIN="$HOME/.local/share/vscode-cli/1.140.0/code"
+VSCODE_BIN="$HOME/.local/share/vscode-cli/1.149.0/code"
 [[ -n "${SLURM_JOB_ID:-}" ]] || { echo 'Submit with sbatch; run scripts/agent_tmux.sh check for local validation' >&2; exit 2; }
 runtime="$(mktemp -d "${SLURM_TMPDIR:-/tmp}/agent-${SLURM_JOB_ID}.XXXXXXXX")"
 chmod 700 "$runtime"

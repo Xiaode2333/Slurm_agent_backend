@@ -9,7 +9,8 @@ Startup detects the installed CLI version, then requires a matching live
 app-server initialize response and a successful history request. Descriptors
 retain the running version even after the installed CLI is updated. An optional
 `CODEX_BACKEND_CLI_VERSION` explicitly pins a version; by default no release
-number is pinned. Official extension compatibility remains 26.930.61225.
+number is pinned. Official extension compatibility is 26.51201.41126
+(updated 2026-12-07 from 26.930.61225).
 
 ## Start the allocation
 
@@ -40,8 +41,8 @@ The `vscode` window checks `code tunnel user show`, runs device login only when
 needed, verifies that the saved credentials can be read, then starts the Tunnel:
 
 ```bash
-$HOME/.local/share/vscode-cli/1.140.0/code tunnel user login --provider github # only if needed
-$HOME/.local/share/vscode-cli/1.140.0/code tunnel --accept-server-license-terms
+$HOME/.local/share/vscode-cli/1.149.0/code tunnel user login --provider github # only if needed
+$HOME/.local/share/vscode-cli/1.149.0/code tunnel --accept-server-license-terms
 ```
 
 Startup stages are written to the Tunnel log. The window keeps an unused
@@ -259,7 +260,11 @@ the composer and account-query error transitions before restarting services.
 [Upstream issue 49917](https://github.com/openai/codex/issues/49917) describes a
 conditional React wrapper that can remount the conversation on account errors.
 The inspected 26.930.61225 build contains that pattern; this is not a claim that
-all flicker or IME errors share one cause.
+all flicker or IME errors share one cause. The inspected 26.51201.41126 build
+(the current pin) no longer has the conditional wrapper: its shell always mounts
+the wrapper and passes the account-error state as an `enabled` prop, so the
+workaround below does not apply to it (the tool refuses that version). Sustained
+Chinese input on the new build is still to be confirmed in a real window.
 
 An explicitly authorized local workaround keeps the router/children wrapper
 mounted in both normal and account-error branches. It must preserve all earlier

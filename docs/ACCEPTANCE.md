@@ -226,3 +226,26 @@ checks do not establish complete UI acceptance. On disconnect, a submitted turn
 can finish and be resumed from native history; a new SDK process cannot attach
 to a still-running process as it can to Codex's app-server. Permission/tool
 responses that require a lost UI remain pending rather than being auto-approved.
+
+## Component version update, 2026-12-07
+
+- Codex CLI 0.163.0 -> 0.174.0 at the default Bouchet path. The new release is
+  installed side by side under `$HOME/.local/share/codex-cli/0.174.0`, and
+  `$HOME/.npm-global/bin/codex` now links to it. The 0.163.0 npm package stays
+  in place because a running allocation still executes it; normalize with an
+  ordinary `npm install -g` (bin link replaced) only when no backend runs it.
+- A devel allocation ran `server.cjs` against 0.174.0 with a throwaway socket,
+  descriptor and SQLite: version detection, app-server readiness, the startup
+  history import and a `thread/list` request passed (61 s cold startup).
+- Official extension pin 26.930.61225 -> 26.51201.41126. That build bundles CLI
+  0.174.0-alpha.17, still exposes `chatgpt.cliExecutable` and requires VS Code
+  ^1.96.2. The connector/sidebar has not yet been exercised against it in a real
+  window; the IME workaround does not apply to it (see backend.md).
+- VS Code CLI 1.149.0 at the new versioned path (the previous `1.140.0`
+  directory had self-updated to 1.142.0).
+- Claude CLI 2.1.325 -> 2.1.337 through the native updater, matching the
+  official extension's bundled CLI.
+- Local checks: Codex 56/56 and Claude 46/46 Node tests; pytest 60 passed and
+  1 skipped on the committed tree.
+- Running allocations were not restarted and keep their recorded versions
+  until replaced.

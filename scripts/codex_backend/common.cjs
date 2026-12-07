@@ -14,7 +14,7 @@ function handshakeVersion(userAgent) {
   if (!version) throw new Error('Backend handshake has no recognized Codex version');
   return version;
 }
-const EXTENSION_VERSION = '26.930.61225';
+const EXTENSION_VERSION = '26.51201.41126';
 const stateRoot = () => path.join(os.homedir(), '.local/state/codex-backend');
 const hash = value => crypto.createHash('sha256').update(value).digest('hex').slice(0, 24);
 const canonical = value => fs.realpathSync(value);

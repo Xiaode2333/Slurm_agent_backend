@@ -11,7 +11,7 @@
 #SBATCH --job-name=vscode
 set -euo pipefail
 project="$(cd -- "${SLURM_SUBMIT_DIR:-$(dirname -- "${BASH_SOURCE[0]}")/..}" && pwd -P)"
-vscode_bin="$HOME/.local/share/vscode-cli/1.140.0/code"
+vscode_bin="$HOME/.local/share/vscode-cli/1.149.0/code"
 [[ -x "$vscode_bin" ]] || { echo "missing $vscode_bin" >&2; exit 2; }
 [[ -n "${SLURM_JOB_ID:-}" ]] || { echo 'Submit with sbatch' >&2; exit 2; }
 printf 'VSCODE_ALLOCATION job=%s node=%s\n' "$SLURM_JOB_ID" "$(hostname)"

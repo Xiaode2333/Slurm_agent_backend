@@ -13,7 +13,7 @@
 set -euo pipefail
 project="$(cd -- "${SLURM_SUBMIT_DIR:-$(dirname -- "${BASH_SOURCE[0]}")/..}" && pwd -P)"
 CODEX_BIN="$HOME/.npm-global/bin/codex"
-VSCODE_BIN="$HOME/.local/share/vscode-cli/1.140.0/code"
+VSCODE_BIN="$HOME/.local/share/vscode-cli/1.149.0/code"
 if [[ "${1:-}" == check ]]; then
     source "$project/scripts/codex_backend/runtime.sh"
     [[ -x "$CODEX_BIN" ]] || { echo "missing $CODEX_BIN" >&2; exit 2; }
