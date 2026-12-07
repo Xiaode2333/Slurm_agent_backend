@@ -59,7 +59,8 @@ test('script/npm launchers retain their path and native stores reject unsafe run
   assert.deepEqual(snapshot(cli), { cli, sourceCli: cli });
   const link = path.join(dir, 'alias'); fs.symlinkSync(dir, link);
   assert.throws(() => createExecutableStore(link), /Not a private directory/);
-  const publicDir = path.join(dir, 'public'); fs.mkdirSync(publicDir, { mode: 0o755 });
+  // chmod explicitly: mkdir's mode is masked by the caller's umask (often 077).
+  const publicDir = path.join(dir, 'public'); fs.mkdirSync(publicDir); fs.chmodSync(publicDir, 0o755);
   assert.throws(() => createExecutableStore(publicDir), /Not a private directory/);
   fs.chmodSync(cli, 0o600);
   assert.throws(() => snapshot(cli), /regular executable/);

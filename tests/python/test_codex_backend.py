@@ -247,3 +247,37 @@ def test_tunnel_window_survives_tmux_log_redirection(tmp_path):
         assert "Connected: https://vscode.dev/tunnel/test" in log.read_text()
     finally:
         subprocess.run(base + ["kill-server"], check=False, capture_output=True)
+
+
+def _fake_launcher_component(tmp_path):
+    component = tmp_path / "component"
+    component.mkdir()
+    shutil.copy(ROOT / "scripts/codex_backend/launcher.sh", component / "launcher.sh")
+    node = shutil.which("node") or os.path.expanduser("~/.local/share/prime-agent-node/current/bin/node")
+    (component / "node-path").write_text(node + "\n")
+    (component / "common.cjs").write_text("module.exports = { CLI: '/bin/echo' };\n")
+    (component / "relay.cjs").write_text("console.log('RELAY_STARTED');\n")
+    return component
+
+
+@pytest.mark.parametrize("args", [
+    ["-c", "features.code_mode_host=true", "app-server", "--analytics-default-enabled"],
+    # openai.chatgpt 26.51201.41126 always adds the Windows-only sandbox flag.
+    ["-c", "features.code_mode_host=true", "-c", "features.windows_sandbox_service=true",
+     "app-server", "--analytics-default-enabled"],
+])
+def test_launcher_accepts_pinned_extension_startup(tmp_path, args):
+    component = _fake_launcher_component(tmp_path)
+    result = subprocess.run(["bash", str(component / "launcher.sh"), *args],
+                            capture_output=True, text=True, timeout=60)
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == "RELAY_STARTED"
+
+
+def test_launcher_rejects_other_startup_config(tmp_path):
+    component = _fake_launcher_component(tmp_path)
+    result = subprocess.run(["bash", str(component / "launcher.sh"), "-c", "model=other",
+                             "app-server", "--analytics-default-enabled"],
+                            capture_output=True, text=True, timeout=60)
+    assert result.returncode == 2
+    assert "unsupported backend startup config: model=other" in result.stderr

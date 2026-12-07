@@ -16,7 +16,14 @@ while ((index < ${#args[@]})); do
             done
             for ((j=0; j<index; j++)); do
                 if [[ "${args[j]}" == -c || "${args[j]}" == --config ]]; then
-                    [[ "${args[j+1]}" == features.code_mode_host=true ]] || { echo "unsupported backend startup config: ${args[j+1]}" >&2; exit 2; }
+                    # The shared backend applies its own startup config. Accept only the
+                    # flags the pinned extension always sends: code_mode_host (enabled at
+                    # backend start) and, from 26.51201.41126, the Windows-only
+                    # windows_sandbox_service, which has no effect on Linux.
+                    case "${args[j+1]}" in
+                        features.code_mode_host=true|features.windows_sandbox_service=true) ;;
+                        *) echo "unsupported backend startup config: ${args[j+1]}" >&2; exit 2 ;;
+                    esac
                     j=$((j+1))
                 else
                     echo "unsupported backend startup option: ${args[j]}" >&2; exit 2
