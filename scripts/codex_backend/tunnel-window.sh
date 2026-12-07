@@ -29,10 +29,12 @@ if [[ -n "${SLURM_JOB_ID:-}" ]]; then
     done
     # The VS Code agent-host supervisor also has node-local sockets/PIDs.
     # Retain machine settings, but do not copy endpoint registries or locks.
+    # The server reads machine settings from <server-data-dir>/data/Machine,
+    # matching the default ~/.vscode-server/data/Machine layout.
     server_data="$VSCODE_CLI_DATA_DIR/server-data"
-    mkdir -p "$server_data/Machine"
+    mkdir -p "$server_data/data/Machine"
     if [[ -f "$HOME/.vscode-server/data/Machine/settings.json" ]]; then
-        cp "$HOME/.vscode-server/data/Machine/settings.json" "$server_data/Machine/settings.json"
+        cp "$HOME/.vscode-server/data/Machine/settings.json" "$server_data/data/Machine/settings.json"
     fi
     tunnel_name="${VSCODE_TUNNEL_NAME:-$(hostname -s)-${SLURM_JOB_ID}}"
     tunnel_args+=(--name "$tunnel_name" --server-data-dir "$server_data"

@@ -43,7 +43,9 @@ def test_slurm_tunnel_isolates_shared_pid_socket_and_host_state(tmp_path, cached
         '  echo refreshed > "$VSCODE_CLI_DATA_DIR/token.json"; exit 0\nfi\n'
         '[[ "$*" == *"--name fixture-host"* ]] || exit 47\n'
         '[[ "$*" == *"--server-data-dir $VSCODE_CLI_DATA_DIR/server-data"* ]] || exit 48\n'
-        'cmp "$VSCODE_CLI_DATA_DIR/server-data/Machine/settings.json" "$HOME/.vscode-server/data/Machine/settings.json"\n'
+        # The server reads <server-data-dir>/data/Machine, not <server-data-dir>/Machine.
+        'cmp "$VSCODE_CLI_DATA_DIR/server-data/data/Machine/settings.json" "$HOME/.vscode-server/data/Machine/settings.json"\n'
+        '[[ ! -e "$VSCODE_CLI_DATA_DIR/server-data/Machine" ]] || exit 49\n'
         'echo ISOLATED\n'
     )
     cli.chmod(0o755)
