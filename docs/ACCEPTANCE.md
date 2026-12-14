@@ -249,3 +249,23 @@ responses that require a lost UI remain pending rather than being auto-approved.
   1 skipped on the committed tree.
 - Running allocations were not restarted and keep their recorded versions
   until replaced.
+
+## Codex CLI update, 2026-12-14
+
+- Reason: `gpt-6.3-astra` was missing from the sidebar model list. The
+  ChatGPT models endpoint filters by the requesting CLI's `client_version`;
+  `gpt-6.3-astra` declares `minimal_client_version` 0.177.0, so a 0.174.0
+  app-server never receives it. `config.toml` was not the cause.
+- Codex CLI 0.174.0 -> 0.177.4 side by side under
+  `$HOME/.local/share/codex-cli/0.177.4`; `$HOME/.npm-global/bin/codex` now links
+  there. The 0.174.0 tree stays because the running allocation still executes it.
+- Inside an agent allocation, `server.cjs` with `CODEX_BACKEND_CLI` at the new
+  binary, a throwaway project, socket, descriptor and SQLite: version detection,
+  readiness and the startup `thread/list` import passed (72 s cold startup);
+  `model/list` returned `gpt-6.3-astra` first and as default.
+- 0.177.4 accepts both extension startup flags the launcher allowlists
+  (`features.code_mode_host`, `features.windows_sandbox_service`). Extension
+  pin unchanged at 26.51201.41126.
+- Local checks: Codex 56/56 Node tests with 0.177.4 on the default path.
+- The model appears in a bound sidebar only after a new backend allocation
+  starts on 0.177.4; unbound windows use the default CLI at their next start.

@@ -44,7 +44,7 @@ CLAUDE_BACKEND_JOB=JOB_ID /absolute/Slurm_agent_backend/scripts/connect_claude_b
 
 | 组件 | 版本 / 路径 |
 | --- | --- |
-| Codex CLI | 已验证 `0.174.0`，`$HOME/.npm-global/bin/codex`（Bouchet 默认） |
+| Codex CLI | 已验证 `0.177.4`，`$HOME/.npm-global/bin/codex`（Bouchet 默认） |
 | 官方 Codex 扩展 | `openai.chatgpt`，`26.51201.41126`（自带 CLI `0.174.0-alpha.17`） |
 | Node.js | Node 22，原环境使用 `22.23.2` |
 | VS Code CLI | `1.149.0`，`$HOME/.local/share/vscode-cli/1.149.0/code` |
