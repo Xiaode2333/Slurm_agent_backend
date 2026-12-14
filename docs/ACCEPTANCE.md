@@ -282,3 +282,26 @@ responses that require a lost UI remain pending rather than being auto-approved.
   decisions (agent use of `getOpenEditors`, terminal reads), so it must not be
   extended to 2.1.346 by hash alone; newer bundles keep native behavior and may
   wait for a client while detached.
+
+## In-place Codex restart in a combined allocation, 2026-12-14
+
+Allocation 37232810 (`both`) switched its Codex backend to 0.177.4 without
+ending the job or the Claude backend. Any backend window exit normally signals
+`backend-exited`, and the allocation's waiter subshell turns that into
+`service-exited`, ending the job. Procedure used, with no Codex rollout written
+for over an hour beforehand:
+
+1. `SIGKILL` only the Codex waiter subshell (child of `allocation.sh`, parent of
+   `tmux wait-for backend-exited`); its orphaned tmux client absorbs the later
+   signal, so the channel is not left pre-woken.
+2. `SIGTERM` the `sqlite-store.cjs` node process: app-server stopped, final
+   SQLite snapshot synced, descriptor `stopped`, exit 0, allocation still running.
+3. `tmux respawn-pane -t agent:codex-backend` reran the original window command;
+   `BACKEND_READY` on 0.177.4 in about 10 s (warm storage).
+4. After readiness, started a detached replacement waiter
+   (`wait-for backend-exited; wait-for -S service-exited`) so the original
+   lifetime rule applies again.
+
+Live `model/list` returned `gpt-6.3-astra` as default; `thread/list` passed. The
+SSH transport fingerprint includes the backend PID and version, so remote
+windows rerun `connect_codex_backend.sh` (and reload) to bind the new backend.
