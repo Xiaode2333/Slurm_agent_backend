@@ -269,3 +269,16 @@ responses that require a lost UI remain pending rather than being auto-approved.
 - Local checks: Codex 56/56 Node tests with 0.177.4 on the default path.
 - The model appears in a bound sidebar only after a new backend allocation
   starts on 0.177.4; unbound windows use the default CLI at their next start.
+
+## Claude CLI check, 2026-12-14
+
+- Claude sessions run the official extension's bundled native CLI, passed by
+  `claudeProcessWrapper` and snapshotted per session. Extension 2.1.346 bundles
+  2.1.346, equal to npm `latest`, so the Claude backend needed no update.
+- Standalone `$HOME/.local/bin/claude` (terminal use and the no-bundle fallback)
+  2.1.337 -> 2.1.346 through the native updater. Claude Node tests 46/46.
+- The detached IDE-hook fallback still recognizes only extension 2.1.311.
+  2.1.346 adds PreToolUse callbacks that return `deny`/`ask` permission
+  decisions (agent use of `getOpenEditors`, terminal reads), so it must not be
+  extended to 2.1.346 by hash alone; newer bundles keep native behavior and may
+  wait for a client while detached.
